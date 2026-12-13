@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render | Cloud Hosting Project</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0d1022;
+    --card: #171d37;
+    --purple: #9555ff;
+    --light: #c49aff;
+    --text: #ffffff;
+    --muted: #a9b1c8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    border-bottom: 1px solid #292e4c;
+    background: rgba(13,16,34,.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--light);
+    direction: ltr;
+}
+
+nav a {
+    color: #d7d9e8;
+    text-decoration: none;
+    margin-right: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--light);
+}
+
+.hero {
+    text-align: center;
+    padding: 95px 20px 65px;
+    background:
+    radial-gradient(ellipse at center, #34205c 0%, transparent 65%);
+}
+
+.cloud {
+    font-size: 70px;
+    color: var(--light);
+    line-height: 1.4;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 60px);
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 15px auto 30px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: var(--purple);
+    color: white;
+}
+
+.secondary {
+    border: 1px solid #aaa;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #9555ff55;
+}
+
+section {
+    padding: 65px 8%;
+    scroll-margin-top: 80px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #1b2341, #141a30);
+    border: 1px solid #30385d;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--light);
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.workflow {
+    max-width: 750px;
+    margin: auto;
+}
+
+.step {
+    background: var(--card);
+    border-right: 4px solid var(--purple);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+.step strong {
+    color: var(--light);
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.demo {
+    text-align: center;
+    background: linear-gradient(135deg, #251648, #151b35);
+    border: 1px solid #514078;
+    border-radius: 22px;
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.demo button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+footer {
+    border-top: 1px solid #292e4c;
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+footer span {
+    color: var(--light);
+}
+
+@media(max-width:650px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">◈ Render</div>
+
+    <div>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">حول المشروع</a>
+        <a href="#services">الخدمات</a>
+        <a href="#workflow">خطوات النشر</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="cloud">☁</div>
+
+    <h1>مشروعي على <span>Render</span></h1>
+
+    <p>
+        تطبيق عملي يوضح كيفية نشر واستضافة
+        المواقع الإلكترونية باستخدام منصة Render السحابية.
+    </p>
+
+    <div class="buttons">
+        <a href="#demo" class="btn primary">تجربة الموقع ←</a>
+
+        <a href="https://github.com"
+           target="_blank"
+           class="btn secondary">
+           عرض GitHub
+        </a>
+    </div>
+
+</header>
+
+<section id="about">
+
+    <h2 class="section-title">حول المشروع</h2>
+
+    <p class="section-desc">
+        التعرف على مفهوم الاستضافة السحابية وتطبيقه عملياً.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">☁️</div>
+            <h3>الاستضافة السحابية</h3>
+            <p>
+                تشغيل المواقع والتطبيقات عبر
+                البنية التحتية السحابية دون إدارة
+                خادم محلي.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>تطوير الويب</h3>
+            <p>
+                إنشاء موقع إلكتروني باستخدام
+                HTML وCSS وJavaScript.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎯</div>
+            <h3>هدف المشروع</h3>
+            <p>
+                فهم كيفية الانتقال من كتابة
+                الكود إلى نشر موقع متاح عبر الإنترنت.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="services">
+
+    <h2 class="section-title">خدمات Render</h2>
+
+    <p class="section-desc">
+        مجموعة من الخدمات التي توفرها المنصة للمطورين.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Static Sites</h3>
+            <p>
+                استضافة المواقع الثابتة
+                المبنية باستخدام HTML وCSS.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Web Services</h3>
+            <p>
+                تشغيل تطبيقات الويب
+                وواجهات برمجة التطبيقات API.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗄️</div>
+            <h3>Databases</h3>
+            <p>
+                توفير قواعد بيانات PostgreSQL
+                وخدمات Key Value.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔄</div>
+            <h3>Background Workers</h3>
+            <p>
+                تشغيل المهام والعمليات
+                في الخلفية.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="workflow">
+
+    <h2 class="section-title">كيف تتم عملية النشر؟</h2>
+
+    <p class="section-desc">
+        رحلة المشروع من جهاز المطور إلى الإنترنت.
+    </p>
+
+    <div class="workflow">
+
+        <div class="step">
+            <strong>01 - Development</strong>
+            <p>كتابة وتجهيز ملفات المشروع.</p>
+        </div>
+
+        <div class="step">
+            <strong>02 - GitHub Repository</strong>
+            <p>رفع الكود وحفظه في مستودع GitHub.</p>
+        </div>
+
+        <div class="step">
+            <strong>03 - Render Deployment</strong>
+            <p>ربط المستودع بمنصة Render وبدء عملية النشر.</p>
+        </div>
+
+        <div class="step">
+            <strong>04 - Live Website</strong>
+            <p>الحصول على رابط الموقع وإتاحته للمستخدمين.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="demo">
+
+    <div class="demo">
+
+        <h2>التطبيق العملي</h2>
+
+        <p>
+            تم إعداد هذا المشروع لشرح آلية
+            استضافة المواقع باستخدام Render.
+        </p>
+
+        <button onclick="showDemo()">
+            اختبر الموقع الآن
+        </button>
+
+        <p id="result" style="margin-top:20px;color:#c49aff"></p>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>
+        Powered by <span>Render</span>
+    </p>
+
+    <p>
+        مشروع تعليمي لأغراض العرض الأكاديمي
+    </p>
+</footer>
+
+<script>
+function showDemo() {
+    document.getElementById("result").textContent =
+        "ممتاز! الموقع يعمل بنجاح 🎉";
+}
+</script>
+
+</body>
+</html>
